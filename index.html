@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASME Bolt Tensioning Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section h2 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #555;
+            font-size: 0.95em;
+        }
+
+        .form-group input,
+        .form-group select {
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .results-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .result-card {
+            background: #f8f9fa;
+            border-left: 5px solid #667eea;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .result-card h3 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.3em;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        .result-label {
+            font-weight: 600;
+            color: #555;
+        }
+
+        .result-value {
+            font-weight: 700;
+            color: #667eea;
+            font-size: 1.1em;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        table thead {
+            background: #667eea;
+            color: white;
+        }
+
+        table th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        table tbody tr:hover {
+            background: #f8f9fa;
+        }
+
+        table tbody tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .success-message {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            color: #155724;
+            padding: 15px 20px;
+            border-radius: 6px;
+            margin-top: 30px;
+            font-weight: 600;
+        }
+
+        .error-message {
+            background: #f8d7da;
+            border-left: 4px solid #dc3545;
+            color: #721c24;
+            padding: 15px 20px;
+            border-radius: 6px;
+            margin-top: 15px;
+            font-weight: 600;
+        }
+
+        .info-box {
+            background: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            color: #0c5aa0;
+            padding: 15px 20px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            font-size: 0.95em;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1em;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            color: #667eea;
+            font-weight: 600;
+            margin: 20px 0;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .footer {
+            background: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            color: #666;
+            font-size: 0.9em;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .results-container {
+                grid-template-columns: 1fr;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .export-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔩 Phần Mềm Tính Toán Lực Siết Bulong Tự Động</h1>
+            <p>Chuẩn hóa theo ASME PCC-1 | Work Instruction HX-207 & Quest Integrity</p>
+        </div>
+
+        <div class="content">
+            <!-- BLOCK 1: THÔNG TIN DỰ ÁN & MẶT BÍCH -->
+            <div class="section">
+                <h2>1️⃣ Thông Tin Khớp Nối & Mặt Bích (Joint Details)</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="tag">Mã Thiết Bị (Tag/Equipment ID)</label>
+                        <input type="text" id="tag" value="022-E-207A/B/C/D">
+                    </div>
+                    <div class="form-group">
+                        <label for="jointType">Loại Khớp Nối (Joint Type)</label>
+                        <select id="jointType">
+                            <option>Flange</option>
+                            <option>Tubesheet</option>
+                            <option>Custom</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="gasketType">Loại Gasket</label>
+                        <select id="gasketType">
+                            <option>SWG (Spiral Wound)</option>
+                            <option>RTJ</option>
+                            <option>Kammprofile</option>
+                            <option>Flat Rubber</option>
+                            <option>Compressed Asbestos</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="gasketMat">Vật Liệu Gasket</label>
+                        <input type="text" id="gasketMat" value="Stainless Steel / Graphite">
+                    </div>
+                    <div class="form-group">
+                        <label for="rating">Class / Rating</label>
+                        <input type="text" id="rating" value="Custom / 1500#">
+                    </div>
+                    <div class="form-group">
+                        <label for="gripLength">Chiều Dài Kẹp (Grip Length) - mm</label>
+                        <input type="number" id="gripLength" value="997.0" step="0.1">
+                    </div>
+                </div>
+            </div>
+
+            <!-- BLOCK 2: THÔNG TIN BULONG -->
+            <div class="section">
+                <h2>2️⃣ Thông Số Bulong (Bolt Details)</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="boltDiameter">Đường Kính Bulong (inch)</label>
+                        <input type="number" id="boltDiameter" value="2.25" step="0.125">
+                    </div>
+                    <div class="form-group">
+                        <label for="tpi">Số Ren/Inch (TPI)</label>
+                        <input type="number" id="tpi" value="8" step="1">
+                    </div>
+                    <div class="form-group">
+                        <label for="boltQty">Số Lượng Bulong (Qty)</label>
+                        <input type="number" id="boltQty" value="56" step="2">
+                    </div>
+                    <div class="form-group">
+                        <label for="boltMaterial">Vật Liệu Bulong</label>
+                        <select id="boltMaterial">
+                            <option value="">-- Chọn Vật Liệu --</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="residualPct">% Residual Yield Stress Yêu Cầu</label>
+                        <input type="number" id="residualPct" value="47.6" step="0.5">
+                    </div>
+                    <div class="form-group">
+                        <label for="ltf">Hệ Số Tổn Hao LTF (Load Loss Factor)</label>
+                        <input type="number" id="ltf" value="1.10" step="0.05" min="1.0">
+                    </div>
+                    <div class="form-group">
+                        <label for="clf">Hệ Số Gia Tải CLF (Cross Load Factor)</label>
+                        <input type="number" id="clf" value="1.25" step="0.05" min="1.0">
+                    </div>
+                    <div class="form-group">
+                        <label for="tensionerTool">Dụng Cụ Kích Căng (Tensioner Tool)</label>
+                        <select id="tensionerTool">
+                            <option value="">-- Chọn Dụng Cụ --</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="export-buttons">
+                    <button onclick="calculateAll()">📊 Tính Toán</button>
+                    <button class="btn-secondary" onclick="exportPDF()">📥 Xuất PDF</button>
+                    <button class="btn-secondary" onclick="exportExcel()">📥 Xuất Excel</button>
+                </div>
+            </div>
+
+            <!-- LOADING INDICATOR -->
+            <div class="loading" id="loadingIndicator">
+                <div class="spinner"></div>
+                <p>Đang tính toán...</p>
+            </div>
+
+            <!-- RESULTS SECTION -->
+            <div id="resultsSection" style="display: none;">
+                <div class="success-message" id="successMessage"></div>
+
+                <div class="results-container">
+                    <!-- CARD 1: BẢNG TẢI TRỌNG BULONG -->
+                    <div class="result-card">
+                        <h3>📐 Thông Số Tải Trọng Bulong</h3>
+                        <div class="result-item">
+                            <span class="result-label">Diện Tích Ren (A<sub>b</sub>):</span>
+                            <span class="result-value"><span id="areaResult">-</span> mm²</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Diện Tích Ren (in²):</span>
+                            <span class="result-value"><span id="areaInches">-</span> in²</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Ứng Suất Dư (Residual):</span>
+                            <span class="result-value"><span id="residualStress">-</span> N/mm²</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Lực Dư / 1 Bulong:</span>
+                            <span class="result-value"><span id="residualLoad">-</span> kN</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Ứng Suất Siết Áp Dụng:</span>
+                            <span class="result-value"><span id="appliedStress">-</span> N/mm²</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Lực Căng Ban Đầu:</span>
+                            <span class="result-value"><span id="appliedLoad">-</span> kN</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">% Yield Stress Áp Dụng:</span>
+                            <span class="result-value"><span id="appliedPct">-</span> %</span>
+                        </div>
+                    </div>
+
+                    <!-- CARD 2: THÔNG SỐ TENSIONER -->
+                    <div class="result-card">
+                        <h3>⚙️ Thông Số Dụng Cụ Căng</h3>
+                        <div class="result-item">
+                            <span class="result-label">Tên Dụng Cụ:</span>
+                            <span class="result-value"><span id="toolName">-</span></span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Diện Tích Piston:</span>
+                            <span class="result-value"><span id="toolArea">-</span> mm²</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Áp Suất Max:</span>
+                            <span class="result-value"><span id="toolMaxPressure">-</span> bar</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Công Suất (kN):</span>
+                            <span class="result-value"><span id="toolCapacity">-</span> kN</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PUMP PRESSURE TABLE -->
+                <div class="result-card" style="margin-top: 30px;">
+                    <h3>🔧 Bảng Áp Suất Bơm Kích Căng (Pump Pressure Procedure)</h3>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Công Đoạn (Pass)</th>
+                                    <th>Áp Suất (Bar)</th>
+                                    <th>Áp Suất (PSI)</th>
+                                    <th>Lực Tổng (kN)</th>
+                                    <th>Ghi Chú</th>
+                                </tr>
+                            </thead>
+                            <tbody id="pumpTable">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- VALIDATION SECTION -->
+                <div class="result-card" style="margin-top: 30px;">
+                    <h3>✅ Kiểm Tra & Xác Thực</h3>
+                    <div id="validationResults"></div>
+                </div>
+            </div>
+
+            <div id="errorMessage" class="error-message" style="display: none;"></div>
+        </div>
+
+        <div class="footer">
+            <p>© 2025 ASME PCC-1 Bolt Tensioning Calculator | Phiên bản 1.0 | Hỗ trợ: Quest Integrity & HX-207 Standards</p>
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        // GLOBAL DATA & INITIALIZATION
+        // ============================================
+        let boltMaterials = [];
+        let tensionerTools = [];
+
+        // Load JSON data
+        async function loadData() {
+            try {
+                // Try to load from same directory, fallback to example data
+                const materialResponse = await fetch('bolt_materials.json').catch(() => null);
+                const toolResponse = await fetch('tensioner_tools.json').catch(() => null);
+
+                if (materialResponse && materialResponse.ok) {
+                    const materialData = await materialResponse.json();
+                    boltMaterials = materialData.bolt_materials;
+                } else {
+                    console.warn('bolt_materials.json not found, using sample data');
+                    boltMaterials = getSampleBoltMaterials();
+                }
+
+                if (toolResponse && toolResponse.ok) {
+                    const toolData = await toolResponse.json();
+                    tensionerTools = toolData.tensioner_tools;
+                } else {
+                    console.warn('tensioner_tools.json not found, using sample data');
+                    tensionerTools = getSampleTensionerTools();
+                }
+
+                populateSelects();
+            } catch (error) {
+                console.error('Error loading data:', error);
+                showError('Không thể tải dữ liệu. Vui lòng kiểm tra file JSON.');
+                boltMaterials = getSampleBoltMaterials();
+                tensionerTools = getSampleTensionerTools();
+                populateSelects();
+            }
+        }
+
+        // Populate Material & Tool selects
+        function populateSelects() {
+            const materialSelect = document.getElementById('boltMaterial');
+            const toolSelect = document.getElementById('tensionerTool');
+
+            materialSelect.innerHTML = '<option value="">-- Chọn Vật Liệu --</option>';
+            boltMaterials.forEach(material => {
+                const option = document.createElement('option');
+                option.value = material.id;
+                option.textContent = `${material.name} (Fy: ${material.yield_stress_mpa} MPa)`;
+                materialSelect.appendChild(option);
+            });
+
+            toolSelect.innerHTML = '<option value="">-- Chọn Dụng Cụ --</option>';
+            tensionerTools.forEach(tool => {
+                const option = document.createElement('option');
+                option.value = tool.id;
+                option.textContent = `${tool.name} (${tool.area_mm2} mm²)`;
+                toolSelect.appendChild(option);
+            });
+
+            // Set default selections
+            if (materialSelect.options.length > 1) materialSelect.selectedIndex = 1;
+            if (toolSelect.options.length > 1) toolSelect.selectedIndex = 1;
+        }
+
+        // ============================================
+        // MAIN CALCULATION FUNCTION
+        // ============================================
+        function calculateAll() {
+            try {
+                showLoading(true);
+
+                // Get input values
+                const boltDiameter = parseFloat(document.getElementById('boltDiameter').value);
+                const tpi = parseFloat(document.getElementById('tpi').value);
+                const boltMatId = document.getElementById('boltMaterial').value;
+                const boltQty = parseFloat(document.getElementById('boltQty').value);
+                const residualPct = parseFloat(document.getElementById('residualPct').value);
+                const ltf = parseFloat(document.getElementById('ltf').value);
+                const clf = parseFloat(document.getElementById('clf').value);
+                const toolId = document.getElementById('tensionerTool').value;
+
+                // Validation
+                if (!boltMatId || !toolId) {
+                    throw new Error('Vui lòng chọn Vật Liệu Bulong và Dụng Cụ Căng');
+                }
+
+                // Get material & tool info
+                const material = boltMaterials.find(m => m.id === boltMatId);
+                const tool = tensionerTools.find(t => t.id === toolId);
+
+                if (!material || !tool) {
+                    throw new Error('Dữ liệu vật liệu hoặc dụng cụ không hợp lệ');
+                }
+
+                // Calculate bolt area
+                const areaMm2 = calculateBoltArea(boltDiameter, tpi).areaMm2;
+                const areaIn2 = calculateBoltArea(boltDiameter, tpi).areaIn2;
+
+                // Calculate stresses and loads
+                const residualStress = material.yield_stress_mpa * (residualPct / 100);
+                const residualLoad = (residualStress * areaMm2) / 1000;
+
+                const appliedStress = residualStress * ltf * clf;
+                const appliedLoad = residualLoad * ltf * clf;
+                const appliedPct = (appliedStress / material.yield_stress_mpa) * 100;
+
+                // Calculate pump pressure
+                const toolAreaMm2 = tool.area_mm2;
+                const requiredPressureBar = (appliedLoad * 1000 / toolAreaMm2) * 10;
+                const requiredPressurePsi = requiredPressureBar * 14.5038;
+
+                // Pump passes
+                const pass1_2Bar = requiredPressureBar;
+                const pass3Bar = pass1_2Bar / ltf;
+                const pass4Bar = pass3Bar;
+
+                // Display results
+                displayResults({
+                    areaMm2, areaIn2, residualStress, residualLoad, appliedStress, 
+                    appliedLoad, appliedPct, requiredPressureBar, requiredPressurePsi,
+                    pass1_2Bar, pass3Bar, pass4Bar, material, tool, boltQty, ltf, clf
+                });
+
+                showLoading(false);
+                document.getElementById('resultsSection').style.display = 'block';
+                document.getElementById('errorMessage').style.display = 'none';
+
+            } catch (error) {
+                showLoading(false);
+                showError(error.message);
+            }
+        }
+
+        // Calculate bolt tensile area
+        function calculateBoltArea(diameterInch, tpi) {
+            const areaMm2 = (Math.PI / 4) * Math.pow((diameterInch - (0.9743 / tpi)), 2) * 645.16;
+            const areaIn2 = areaMm2 / 645.16;
+            return { areaMm2, areaIn2 };
+        }
+
+        // Display results
+        function displayResults(data) {
+            // Update result values
+            document.getElementById('areaResult').textContent = data.areaMm2.toFixed(2);
+            document.getElementById('areaInches').textContent = data.areaIn2.toFixed(3);
+            document.getElementById('residualStress').textContent = data.residualStress.toFixed(1);
+            document.getElementById('residualLoad').textContent = data.residualLoad.toFixed(1);
+            document.getElementById('appliedStress').textContent = data.appliedStress.toFixed(1);
+            document.getElementById('appliedLoad').textContent = data.appliedLoad.toFixed(1);
+            document.getElementById('appliedPct').textContent = data.appliedPct.toFixed(1);
+
+            document.getElementById('toolName').textContent = data.tool.name;
+            document.getElementById('toolArea').textContent = data.tool.area_mm2.toFixed(0);
+            document.getElementById('toolMaxPressure').textContent = data.tool.max_bar.toFixed(0);
+            document.getElementById('toolCapacity').textContent = data.tool.capacity_kn.toFixed(2);
+
+            // Generate pump table
+            generatePumpTable(data);
+
+            // Generate validation results
+            generateValidation(data);
+
+            // Success message
+            document.getElementById('successMessage').textContent = 
+                `✅ Tính toán hoàn tất! Vật liệu: ${data.material.name} | Dụng cụ: ${data.tool.name}`;
+        }
+
+        // Generate pump pressure table
+        function generatePumpTable(data) {
+            const tableBody = document.getElementById('pumpTable');
+            const totalLoad1 = data.appliedLoad * parseFloat(document.getElementById('boltQty').value);
+            const totalLoad3 = (data.appliedLoad / data.ltf) * parseFloat(document.getElementById('boltQty').value);
+
+            const passes = [
+                { name: 'Pass 1 (Gia tải A)', bar: data.pass1_2Bar, totalLoad: totalLoad1, note: 'Siết ban đầu toàn bộ' },
+                { name: 'Pass 2 (Gia tải A1)', bar: data.pass1_2Bar, totalLoad: totalLoad1, note: 'Siết lại để kiểm tra' },
+                { name: 'Pass 3 (Gia tải B)', bar: data.pass3Bar, totalLoad: totalLoad3, note: 'Giảm áp để ổn định' },
+                { name: 'Pass 4 (Gia tải B1)', bar: data.pass4Bar, totalLoad: totalLoad3, note: 'Kiểm tra cuối cùng' }
+            ];
+
+            tableBody.innerHTML = '';
+            passes.forEach(pass => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${pass.name}</td>
+                    <td><strong>${pass.bar.toFixed(0)}</strong> bar</td>
+                    <td><strong>${(pass.bar * 14.5038).toFixed(0)}</strong> psi</td>
+                    <td><strong>${pass.totalLoad.toFixed(1)}</strong> kN</td>
+                    <td>${pass.note}</td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+
+        // Generate validation results
+        function generateValidation(data) {
+            const validationDiv = document.getElementById('validationResults');
+            const appliedPctNum = parseFloat(document.getElementById('residualPct').value);
+            const checks = [
+                {
+                    name: 'Ứng Suất Dư',
+                    value: appliedPctNum,
+                    min: 40,
+                    max: 55,
+                    unit: '%'
+                },
+                {
+                    name: 'Áp Suất Bơm vs Max',
+                    value: data.pass1_2Bar,
+                    min: 0,
+                    max: data.tool.max_bar,
+                    unit: 'bar',
+                    shouldBeBelow: true
+                },
+                {
+                    name: 'Tỷ Lệ % Yield',
+                    value: data.appliedPct,
+                    min: 50,
+                    max: 90,
+                    unit: '%'
+                }
+            ];
+
+            validationDiv.innerHTML = '';
+            checks.forEach(check => {
+                const status = (check.shouldBeBelow ? check.value <= check.max : (check.value >= check.min && check.value <= check.max))
+                    ? '✅ Hợp lệ'
+                    : '⚠️ Cảnh báo';
+                const color = status.includes('Hợp lệ') ? '#28a745' : '#ffc107';
+
+                const item = document.createElement('div');
+                item.className = 'result-item';
+                item.innerHTML = `
+                    <span class="result-label">${check.name}:</span>
+                    <span style="color: ${color}; font-weight: bold;">
+                        ${check.value.toFixed(1)} ${check.unit} (${check.min}-${check.max}) - ${status}
+                    </span>
+                `;
+                validationDiv.appendChild(item);
+            });
+        }
+
+        // Utility functions
+        function showLoading(show) {
+            document.getElementById('loadingIndicator').style.display = show ? 'block' : 'none';
+        }
+
+        function showError(message) {
+            const errorDiv = document.getElementById('errorMessage');
+            errorDiv.textContent = '❌ Lỗi: ' + message;
+            errorDiv.style.display = 'block';
+        }
+
+        // Export functions (placeholder - requires library)
+        function exportPDF() {
+            alert('Chức năng xuất PDF sẽ được cập nhật');
+        }
+
+        function exportExcel() {
+            alert('Chức năng xuất Excel sẽ được cập nhật');
+        }
+
+        // Sample data fallback
+        function getSampleBoltMaterials() {
+            return [
+                { id: "SA193-B7", name: "SA193-B7", yield_stress_mpa: 655, yield_stress_psi: 95000, E_mpa: 200000 },
+                { id: "SA193-B16", name: "SA193-B16", yield_stress_mpa: 725, yield_stress_psi: 105150, E_mpa: 204000 },
+                { id: "ISO-8.8", name: "ISO Grade 8.8", yield_stress_mpa: 640, yield_stress_psi: 92840, E_mpa: 210000 }
+            ];
+        }
+
+        function getSampleTensionerTools() {
+            return [
+                { id: "T24", name: "T24 (BT Standard)", area_mm2: 8445, max_bar: 1500, capacity_kn: 126.68 },
+                { id: "BT26", name: "BT26", area_mm2: 16682, max_bar: 1500, capacity_kn: 250.23 }
+            ];
+        }
+
+        // Initialize on page load
+        window.addEventListener('load', () => {
+            loadData();
+            // Set default calculation
+            setTimeout(() => {
+                if (boltMaterials.length > 0 && tensionerTools.length > 0) {
+                    calculateAll();
+                }
+            }, 500);
+        });
+    </script>
+</body>
+</html>

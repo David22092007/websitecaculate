@@ -1,0 +1,494 @@
+{
+  "bolt_materials": [
+    {
+      "id": "SA193-B7",
+      "name": "SA193-B7 (ASTM)",
+      "grade": "B7",
+      "standard": "ASME SA193",
+      "yield_stress_mpa": 655,
+      "yield_stress_psi": 95000,
+      "E_mpa": 200000,
+      "category": "Alloy Steel"
+    },
+    {
+      "id": "SA193-B7M",
+      "name": "SA193-B7M (ASTM)",
+      "grade": "B7M",
+      "standard": "ASME SA193",
+      "yield_stress_mpa": 655,
+      "yield_stress_psi": 95000,
+      "E_mpa": 200000,
+      "category": "Alloy Steel"
+    },
+    {
+      "id": "SA193-B8",
+      "name": "SA193-B8 (ASTM)",
+      "grade": "B8",
+      "standard": "ASME SA193",
+      "yield_stress_mpa": 310,
+      "yield_stress_psi": 45000,
+      "E_mpa": 193000,
+      "category": "Stainless Steel"
+    },
+    {
+      "id": "SA193-B8M",
+      "name": "SA193-B8M (ASTM)",
+      "grade": "B8M",
+      "standard": "ASME SA193",
+      "yield_stress_mpa": 310,
+      "yield_stress_psi": 45000,
+      "E_mpa": 193000,
+      "category": "Stainless Steel"
+    },
+    {
+      "id": "SA193-B16",
+      "name": "SA193-B16 (ASTM)",
+      "grade": "B16",
+      "standard": "ASME SA193",
+      "yield_stress_mpa": 725,
+      "yield_stress_psi": 105150,
+      "E_mpa": 204000,
+      "category": "Alloy Steel"
+    },
+    {
+      "id": "SA193-B16M",
+      "name": "SA193-B16M (ASTM)",
+      "grade": "B16M",
+      "standard": "ASME SA193",
+      "yield_stress_mpa": 725,
+      "yield_stress_psi": 105150,
+      "E_mpa": 204000,
+      "category": "Alloy Steel"
+    },
+    {
+      "id": "SA193-B30",
+      "name": "SA193-B30 (ASTM)",
+      "grade": "B30",
+      "standard": "ASME SA193",
+      "yield_stress_mpa": 550,
+      "yield_stress_psi": 80000,
+      "E_mpa": 205000,
+      "category": "Stainless Steel"
+    },
+    {
+      "id": "SA193-B30M",
+      "name": "SA193-B30M (ASTM)",
+      "grade": "B30M",
+      "standard": "ASME SA193",
+      "yield_stress_mpa": 550,
+      "yield_stress_psi": 80000,
+      "E_mpa": 205000,
+      "category": "Stainless Steel"
+    },
+    {
+      "id": "SA325-Type1",
+      "name": "ASTM A325 Type 1",
+      "grade": "A325",
+      "standard": "ASTM A325",
+      "yield_stress_mpa": 635,
+      "yield_stress_psi": 92000,
+      "E_mpa": 200000,
+      "category": "High Strength Steel"
+    },
+    {
+      "id": "SA325-Type3",
+      "name": "ASTM A325 Type 3",
+      "grade": "A325-T3",
+      "standard": "ASTM A325",
+      "yield_stress_mpa": 550,
+      "yield_stress_psi": 80000,
+      "E_mpa": 200000,
+      "category": "Weather-Resistant Steel"
+    },
+    {
+      "id": "SA354-GradeBC",
+      "name": "ASTM A354 Grade BC",
+      "grade": "A354-BC",
+      "standard": "ASTM A354",
+      "yield_stress_mpa": 620,
+      "yield_stress_psi": 90000,
+      "E_mpa": 200000,
+      "category": "Alloy Steel"
+    },
+    {
+      "id": "SA354-GradeCD",
+      "name": "ASTM A354 Grade CD",
+      "grade": "A354-CD",
+      "standard": "ASTM A354",
+      "yield_stress_mpa": 895,
+      "yield_stress_psi": 130000,
+      "E_mpa": 207000,
+      "category": "Alloy Steel"
+    },
+    {
+      "id": "SA449-Type1",
+      "name": "ASTM A449 Type 1",
+      "grade": "A449-T1",
+      "standard": "ASTM A449",
+      "yield_stress_mpa": 655,
+      "yield_stress_psi": 95000,
+      "E_mpa": 200000,
+      "category": "Medium Strength Steel"
+    },
+    {
+      "id": "SA490-Type1",
+      "name": "ASTM A490 Type 1",
+      "grade": "A490-T1",
+      "standard": "ASTM A490",
+      "yield_stress_mpa": 1035,
+      "yield_stress_psi": 150000,
+      "E_mpa": 207000,
+      "category": "High Strength Alloy"
+    },
+    {
+      "id": "ISO4017-M20x2.5",
+      "name": "ISO 4017 Grade 8.8",
+      "grade": "8.8",
+      "standard": "ISO 4017",
+      "yield_stress_mpa": 640,
+      "yield_stress_psi": 92840,
+      "E_mpa": 210000,
+      "category": "Carbon Steel"
+    },
+    {
+      "id": "ISO4017-M20x2.5-G10.9",
+      "name": "ISO 4017 Grade 10.9",
+      "grade": "10.9",
+      "standard": "ISO 4017",
+      "yield_stress_mpa": 900,
+      "yield_stress_psi": 130521,
+      "E_mpa": 210000,
+      "category": "Alloy Steel"
+    },
+    {
+      "id": "ISO4017-M20x2.5-G12.9",
+      "name": "ISO 4017 Grade 12.9",
+      "grade": "12.9",
+      "standard": "ISO 4017",
+      "yield_stress_mpa": 1080,
+      "yield_stress_psi": 156570,
+      "E_mpa": 210000,
+      "category": "Alloy Steel"
+    },
+    {
+      "id": "DIN931-M20x2.5-8.8",
+      "name": "DIN 931 Grade 8.8",
+      "grade": "8.8",
+      "standard": "DIN 931",
+      "yield_stress_mpa": 640,
+      "yield_stress_psi": 92840,
+      "E_mpa": 210000,
+      "category": "Carbon Steel"
+    },
+    {
+      "id": "DIN931-M20x2.5-10.9",
+      "name": "DIN 931 Grade 10.9",
+      "grade": "10.9",
+      "standard": "DIN 931",
+      "yield_stress_mpa": 900,
+      "yield_stress_psi": 130521,
+      "E_mpa": 210000,
+      "category": "Alloy Steel"
+    },
+    {
+      "id": "DIN933-M20x2.5-8.8",
+      "name": "DIN 933 Grade 8.8",
+      "grade": "8.8",
+      "standard": "DIN 933",
+      "yield_stress_mpa": 640,
+      "yield_stress_psi": 92840,
+      "E_mpa": 210000,
+      "category": "Carbon Steel"
+    },
+    {
+      "id": "DIN933-M20x2.5-10.9",
+      "name": "DIN 933 Grade 10.9",
+      "grade": "10.9",
+      "standard": "DIN 933",
+      "yield_stress_mpa": 900,
+      "yield_stress_psi": 130521,
+      "E_mpa": 210000,
+      "category": "Alloy Steel"
+    },
+    {
+      "id": "DIN933-M20x2.5-12.9",
+      "name": "DIN 933 Grade 12.9",
+      "grade": "12.9",
+      "standard": "DIN 933",
+      "yield_stress_mpa": 1080,
+      "yield_stress_psi": 156570,
+      "E_mpa": 210000,
+      "category": "Alloy Steel"
+    },
+    {
+      "id": "JIS-B1180-M20-8.8",
+      "name": "JIS B1180 Grade 8.8",
+      "grade": "8.8",
+      "standard": "JIS B1180",
+      "yield_stress_mpa": 640,
+      "yield_stress_psi": 92840,
+      "E_mpa": 210000,
+      "category": "Carbon Steel"
+    },
+    {
+      "id": "JIS-B1180-M20-10.9",
+      "name": "JIS B1180 Grade 10.9",
+      "grade": "10.9",
+      "standard": "JIS B1180",
+      "yield_stress_mpa": 900,
+      "yield_stress_psi": 130521,
+      "E_mpa": 210000,
+      "category": "Alloy Steel"
+    },
+    {
+      "id": "ASTM-F568M-ClassA325",
+      "name": "ASTM F568M Class A325",
+      "grade": "A325",
+      "standard": "ASTM F568M",
+      "yield_stress_mpa": 635,
+      "yield_stress_psi": 92000,
+      "E_mpa": 200000,
+      "category": "High Strength Steel"
+    },
+    {
+      "id": "ASTM-F568M-ClassA490",
+      "name": "ASTM F568M Class A490",
+      "grade": "A490",
+      "standard": "ASTM F568M",
+      "yield_stress_mpa": 1035,
+      "yield_stress_psi": 150000,
+      "E_mpa": 207000,
+      "category": "High Strength Alloy"
+    },
+    {
+      "id": "SS304-Gr5.8",
+      "name": "Stainless Steel 304 Grade 5.8",
+      "grade": "5.8",
+      "standard": "ISO 3506-1",
+      "yield_stress_mpa": 310,
+      "yield_stress_psi": 45000,
+      "E_mpa": 193000,
+      "category": "Stainless Steel"
+    },
+    {
+      "id": "SS304-Gr7.0",
+      "name": "Stainless Steel 304 Grade 7.0",
+      "grade": "7.0",
+      "standard": "ISO 3506-1",
+      "yield_stress_mpa": 520,
+      "yield_stress_psi": 75431,
+      "E_mpa": 193000,
+      "category": "Stainless Steel"
+    },
+    {
+      "id": "SS304-Gr8.0",
+      "name": "Stainless Steel 304 Grade 8.0",
+      "grade": "8.0",
+      "standard": "ISO 3506-1",
+      "yield_stress_mpa": 600,
+      "yield_stress_psi": 87023,
+      "E_mpa": 193000,
+      "category": "Stainless Steel"
+    },
+    {
+      "id": "SS316-Gr5.8",
+      "name": "Stainless Steel 316 Grade 5.8",
+      "grade": "5.8",
+      "standard": "ISO 3506-1",
+      "yield_stress_mpa": 310,
+      "yield_stress_psi": 45000,
+      "E_mpa": 193000,
+      "category": "Stainless Steel"
+    },
+    {
+      "id": "SS316-Gr7.0",
+      "name": "Stainless Steel 316 Grade 7.0",
+      "grade": "7.0",
+      "standard": "ISO 3506-1",
+      "yield_stress_mpa": 520,
+      "yield_stress_psi": 75431,
+      "E_mpa": 193000,
+      "category": "Stainless Steel"
+    },
+    {
+      "id": "SS316-Gr8.0",
+      "name": "Stainless Steel 316 Grade 8.0",
+      "grade": "8.0",
+      "standard": "ISO 3506-1",
+      "yield_stress_mpa": 600,
+      "yield_stress_psi": 87023,
+      "E_mpa": 193000,
+      "category": "Stainless Steel"
+    },
+    {
+      "id": "SS316L-Gr5.8",
+      "name": "Stainless Steel 316L Grade 5.8",
+      "grade": "5.8",
+      "standard": "ISO 3506-1",
+      "yield_stress_mpa": 310,
+      "yield_stress_psi": 45000,
+      "E_mpa": 193000,
+      "category": "Stainless Steel"
+    },
+    {
+      "id": "Inconel625-Gr7.0",
+      "name": "Inconel 625 Grade 7.0",
+      "grade": "7.0",
+      "standard": "ASME SB366",
+      "yield_stress_mpa": 520,
+      "yield_stress_psi": 75431,
+      "E_mpa": 207000,
+      "category": "Superalloy Nickel"
+    },
+    {
+      "id": "Inconel718-Gr8.0",
+      "name": "Inconel 718 Grade 8.0",
+      "grade": "8.0",
+      "standard": "ASME SB637",
+      "yield_stress_mpa": 600,
+      "yield_stress_psi": 87023,
+      "E_mpa": 207000,
+      "category": "Superalloy Nickel"
+    },
+    {
+      "id": "Monel400-Gr5.8",
+      "name": "Monel 400 Grade 5.8",
+      "grade": "5.8",
+      "standard": "ASME SB164",
+      "yield_stress_mpa": 310,
+      "yield_stress_psi": 45000,
+      "E_mpa": 179000,
+      "category": "Nickel-Copper Alloy"
+    },
+    {
+      "id": "CuNi-90-10-Gr5.8",
+      "name": "Copper-Nickel 90-10 Grade 5.8",
+      "grade": "5.8",
+      "standard": "ASME SB466",
+      "yield_stress_mpa": 310,
+      "yield_stress_psi": 45000,
+      "E_mpa": 110000,
+      "category": "Copper Alloy"
+    },
+    {
+      "id": "AlBr-2024-T4",
+      "name": "Aluminum Bronze 2024-T4",
+      "grade": "2024-T4",
+      "standard": "ASTM B211",
+      "yield_stress_mpa": 345,
+      "yield_stress_psi": 50000,
+      "E_mpa": 73000,
+      "category": "Aluminum Alloy"
+    },
+    {
+      "id": "TitaniumGr2",
+      "name": "Titanium Grade 2",
+      "grade": "Grade 2",
+      "standard": "ASTM B348",
+      "yield_stress_mpa": 345,
+      "yield_stress_psi": 50000,
+      "E_mpa": 103000,
+      "category": "Titanium"
+    },
+    {
+      "id": "TitaniumGr5",
+      "name": "Titanium Grade 5 (Ti-6Al-4V)",
+      "grade": "Grade 5",
+      "standard": "ASTM B348",
+      "yield_stress_mpa": 880,
+      "yield_stress_psi": 127656,
+      "E_mpa": 103000,
+      "category": "Titanium"
+    },
+    {
+      "id": "DuplexSS2205",
+      "name": "Duplex Stainless Steel 2205",
+      "grade": "2205",
+      "standard": "ASTM A276",
+      "yield_stress_mpa": 450,
+      "yield_stress_psi": 65265,
+      "E_mpa": 200000,
+      "category": "Duplex Stainless Steel"
+    },
+    {
+      "id": "SuperDuplexSS2507",
+      "name": "Super Duplex Stainless Steel 2507",
+      "grade": "2507",
+      "standard": "ASTM A276",
+      "yield_stress_mpa": 550,
+      "yield_stress_psi": 80000,
+      "E_mpa": 200000,
+      "category": "Duplex Stainless Steel"
+    },
+    {
+      "id": "AusteniticSS310",
+      "name": "Austenitic Stainless Steel 310",
+      "grade": "310",
+      "standard": "ASTM A276",
+      "yield_stress_mpa": 310,
+      "yield_stress_psi": 45000,
+      "E_mpa": 193000,
+      "category": "High Temperature Steel"
+    },
+    {
+      "id": "AusteniticSS310S",
+      "name": "Austenitic Stainless Steel 310S",
+      "grade": "310S",
+      "standard": "ASTM A276",
+      "yield_stress_mpa": 310,
+      "yield_stress_psi": 45000,
+      "E_mpa": 193000,
+      "category": "High Temperature Steel"
+    },
+    {
+      "id": "ASTM-A394-M20x2.5",
+      "name": "ASTM A394 Heavy Hex Nut",
+      "grade": "A394",
+      "standard": "ASTM A394",
+      "yield_stress_mpa": 655,
+      "yield_stress_psi": 95000,
+      "E_mpa": 200000,
+      "category": "Carbon Steel"
+    },
+    {
+      "id": "ASTM-B21-Al2024",
+      "name": "ASTM B21 Aluminum Alloy 2024",
+      "grade": "2024-T4",
+      "standard": "ASTM B21",
+      "yield_stress_mpa": 345,
+      "yield_stress_psi": 50000,
+      "E_mpa": 73000,
+      "category": "Aluminum Alloy"
+    },
+    {
+      "id": "ASTM-B170-Cu-Zn30",
+      "name": "ASTM B170 Brass Cu-Zn30",
+      "grade": "Cu-Zn30",
+      "standard": "ASTM B170",
+      "yield_stress_mpa": 200,
+      "yield_stress_psi": 29008,
+      "E_mpa": 103000,
+      "category": "Brass"
+    },
+    {
+      "id": "EN10091-M20-8.8",
+      "name": "EN 10091 Grade 8.8",
+      "grade": "8.8",
+      "standard": "EN 10091",
+      "yield_stress_mpa": 640,
+      "yield_stress_psi": 92840,
+      "E_mpa": 210000,
+      "category": "Carbon Steel"
+    },
+    {
+      "id": "EN10091-M20-10.9",
+      "name": "EN 10091 Grade 10.9",
+      "grade": "10.9",
+      "standard": "EN 10091",
+      "yield_stress_mpa": 900,
+      "yield_stress_psi": 130521,
+      "E_mpa": 210000,
+      "category": "Alloy Steel"
+    }
+  ]
+}
